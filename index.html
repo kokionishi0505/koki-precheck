@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="メールや文章をAIに貼る前に、個人情報が入っていないかを見るチェック3つと、伏せ方の言い換え例、貼る前にAI自身にチェックしてもらう頼み方をまとめた特典ページです。" />
+<link rel="icon" href="data:," />
+<title>AIに貼る前チェック3つ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+color-scheme: light dark;
+--bg: #fff6f8;
+--bg-soft: #ffeef3;
+--card: #ffffff;
+--ink: #43222f;
+--ink-soft: #7a5563;
+--line: #f6cfda;
+--pink: #e7548a;
+--pink-deep: #c93a72;
+--pink-soft: #ffe3ec;
+--pink-pale: #fff0f4;
+--gold: #d99a3d;
+--prompt-bg: #3d2233;
+--prompt-ink: #fdf3f6;
+--memo-bg: #eef4fb;
+--memo-ink: #33506e;
+--warn-bg: #fff6e3;
+--shadow: 0 10px 28px rgba(201, 58, 114, 0.10);
+--radius: 20px;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #221219;
+--bg-soft: #2b1620;
+--card: #2e1a24;
+--ink: #ffeef4;
+--ink-soft: #d9aebe;
+--line: #4c2a3a;
+--pink: #ff8fb5;
+--pink-deep: #ffb1c9;
+--pink-soft: #452233;
+--pink-pale: #38202c;
+--gold: #eebd76;
+--prompt-bg: #170b12;
+--prompt-ink: #fbe9ef;
+--memo-bg: #1d2735;
+--memo-ink: #b9d2ea;
+--warn-bg: #332a17;
+--shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+}
+* { box-sizing: border-box;}
+html { scroll-behavior: smooth;}
+body {
+margin: 0;
+background:
+radial-gradient(560px 300px at 12% -60px, var(--bg-soft), transparent 70%),
+radial-gradient(520px 280px at 95% 120px, var(--bg-soft), transparent 70%),
+var(--bg);
+color: var(--ink);
+font-family: "Noto Sans JP", system-ui, sans-serif;
+font-size: 16px;
+line-height: 1.85;
+-webkit-text-size-adjust: 100%;
+line-break: strict;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 56px;}
+.nb { white-space: nowrap;}
+
+/* ---------- hero ---------- */
+.hero {
+background: var(--card);
+border: 2px solid var(--line);
+border-radius: 28px;
+box-shadow: var(--shadow);
+padding: 26px 22px 24px;
+text-align: center;
+overflow: hidden;
+}
+.hero-badge {
+display: inline-flex; align-items: center; gap: 6px;
+background: var(--pink-soft); color: var(--pink-deep);
+font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 700; font-size: 13px;
+padding: 5px 14px; border-radius: 999px; letter-spacing:.04em; white-space: nowrap;
+}
+.hero-badge svg { width: 14px; height: 14px;}
+.hero h1 {
+font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800;
+font-size: clamp(26px, 6.4vw, 36px); line-height: 1.4; margin: 14px 0 4px;
+}
+.hero h1.accent { color: var(--pink-deep);}
+.hero.sub {
+font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 700;
+font-size: clamp(17px, 4.4vw, 21px); margin: 0 0 12px; color: var(--ink);
+}
+.hero p.lead { margin: 0 auto; max-width: 34em; color: var(--ink-soft); font-size: 15px; text-align: left;}
+.hero p.note { margin: 12px auto 0; max-width: 34em; color: var(--ink-soft); font-size: 13px; text-align: left;}
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px;}
+.chip {
+display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+border: 1.5px solid var(--line); background: var(--pink-pale);
+border-radius: 999px; padding: 5px 13px; font-size: 13px; font-weight: 700;
+font-family: "M PLUS Rounded 1c", sans-serif; color: var(--ink);
+}
+.chip svg { width: 15px; height: 15px; color: var(--pink); flex: none;}
+
+/* ---------- step nav ---------- */
+.stepnav {
+display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; justify-content: center;
+}
+.stepnav a {
+display: inline-flex; align-items: center; gap: 7px; min-height: 40px;
+padding: 6px 14px 6px 8px; border-radius: 999px; text-decoration: none;
+white-space: nowrap; flex: none;
+background: var(--card); border: 1.5px solid var(--line); color: var(--ink);
+font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 700; font-size: 14px;
+}
+.stepnav a.n {
+width: 26px; height: 26px; border-radius: 50%; flex: none;
+background: var(--pink); color: #fff; display: grid; place-items: center; font-size: 14px;
+}
+.stepnav a:active { background: var(--pink-soft);}
+
+/* ---------- sections ---------- */
+h2.section-title {
+font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 22px;
+margin: 38px 0 14px; padding-left: 14px; border-left: 6px solid var(--pink);
+line-height: 1.4; white-space: nowrap;
+}
+.card {
+background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+box-shadow: var(--shadow); padding: 20px;
+}
+.card +.card { margin-top: 18px;}
+ol.flow { margin: 0; padding-left: 1.4em;}
+ol.flow li { padding: 3px 0;}
+ol.flow li b { font-family: "M PLUS Rounded 1c", sans-serif;}
+ol.flow li span { color: var(--ink-soft); font-size: 14.5px;}
+
+/* ---------- prompt cards ---------- */
+.step-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-bottom: 12px;}
+.step-head.num {
+width: 34px; height: 34px; border-radius: 50%; flex: none;
+background: var(--pink); color: #fff; display: grid; place-items: center;
+font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 17px;
+}
+.step-head h3 {
+font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 20px; margin: 0;
+white-space: nowrap;
+}
+.tag {
+font-size: 12px; font-weight: 700; font-family: "M PLUS Rounded 1c", sans-serif;
+padding: 3px 11px; border-radius: 999px; color: #fff; background: #3d9e6b;
+white-space: nowrap;
+}
+.memo {
+background: var(--memo-bg); color: var(--memo-ink);
+border-radius: 14px; padding: 12px 15px; font-size: 14.5px; line-height: 1.8; margin-bottom: 14px;
+}
+.memo b { font-family: "M PLUS Rounded 1c", sans-serif;}
+.prompt-box {
+position: relative; background: var(--prompt-bg); color: var(--prompt-ink);
+border-radius: 16px; padding: 18px 18px 14px;
+}
+.prompt-box pre {
+margin: 0; white-space: pre-wrap; word-break: break-word; line-break: strict;
+font-family: "Noto Sans JP", system-ui, sans-serif; font-size: 15px; line-height: 1.9;
+}
+.prompt-actions { display: flex; justify-content: flex-end; margin-top: 12px;}
+.copy-btn {
+display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+padding: 8px 20px; border: none; cursor: pointer; border-radius: 999px;
+background: var(--gold); color: #3a2404;
+font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 15px;
+}
+.copy-btn svg { width: 16px; height: 16px;}
+.copy-btn:active { transform: scale(.97);}
+.copy-btn.done { background: #3d9e6b; color: #fff;}
+.tumble { margin: 14px 2px 0; font-size: 14px; color: var(--ink-soft);}
+.tumble b { color: var(--ink);}
+
+/* ---------- lists ---------- */
+ul.plain { margin: 0; padding-left: 1.3em;}
+ul.plain li { padding: 4px 0;}
+.warn-card { background: var(--warn-bg); border-color: var(--gold);}
+
+footer { margin-top: 40px; text-align: center; color: var(--ink-soft); font-size: 13px; line-height: 1.9;}
+footer.from { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 700; color: var(--ink);}
+
+/* ---------- toast ---------- */
+.toast {
+position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+background: var(--pink-deep); color: #fff; border-radius: 999px;
+padding: 11px 22px; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 700; font-size: 15px;
+box-shadow: 0 10px 26px rgba(0,0,0,.22); transition: opacity.25s, transform.25s; z-index: 50;
+max-width: calc(100vw - 32px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0);}
+@media (max-width: 480px) {
+.hero { padding: 24px 16px 22px;}
+.hero h1 { font-size: clamp(22px, 6.6vw, 36px);}
+.stepnav { gap: 6px;}
+.stepnav a { font-size: 13px; padding: 5px 10px 5px 7px; gap: 6px; min-height: 38px;}
+.stepnav a.n { width: 24px; height: 24px; font-size: 13px;}
+.step-head h3 { font-size: 18px;}
+}
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto;}
+.toast { transition: none;}
+.copy-btn:active { transform: none;}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ===== ヒーロー ===== -->
+<header class="hero">
+<span class="hero-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>公式LINE特典</span>
+<h1><span class="nb">AIに<span class="accent">貼る前</span>チェック</span><br /><span class="nb">3つ</span></h1>
+<p class="sub"><span class="nb">貼る前のひと手間で、</span><br /><span class="nb">安心して使おう</span></p>
+<p class="lead">メールや文章を、そのままAIに貼っていませんか。このセットは、貼る前に<span class="nb">個人情報</span>が入っていないかを見る<span class="nb">チェック3つ</span>と、消し方・伏せ方の<span class="nb">言い換え例</span>、さらに貼る前にAI自身に<span class="nb">チェックしてもらう</span>頼み方をまとめました。チェックは<span class="nb">30秒</span>で終わります。</p>
+<p class="note">合言葉「貼る前チェック」で届いたページです。<span class="nb">コウキ</span>は、メールや文章をAIに渡す前に、この3つを<span class="nb">見るように</span>しています。</p>
+<div class="hero-chips">
+<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>チェック 3つ</span>
+<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>ボタンでコピー</span>
+<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>スマホでそのまま使える</span>
+</div>
+</header>
+
+<!-- ===== ステップナビ ===== -->
+<nav class="stepnav" aria-label="ステップへの移動">
+<a href="#checks"><span class="n">1</span>チェック3つ</a>
+<a href="#replace"><span class="n">2</span>伏せ方の例</a>
+<a href="#ask"><span class="n">3</span>チェックを頼む</a>
+<a href="#caution"><span class="n">!</span>注意点</a>
+</nav>
+
+<!-- ===== 何が手に入るか ===== -->
+<h2 class="section-title">何が手に入るか</h2>
+<section class="card">
+<ul class="plain">
+<li>貼る前に見る、<span class="nb">チェック3つ</span>の一覧</li>
+<li>名前・住所・金額などを消す／伏せる、<span class="nb">言い換え例</span></li>
+<li>貼る前に、AI自身に<span class="nb">チェックしてもらう</span>頼み方（コピペで使える全文）</li>
+</ul>
+</section>
+
+<!-- ===== 順番 ===== -->
+<h2 class="section-title">順番</h2>
+<section class="card">
+<ol class="flow">
+<li><b>止まる</b> <span>（貼る前に、一度手を止める）</span></li>
+<li><b>見る</b> <span>（チェック3つで、入っていないか確かめる）</span></li>
+<li><b>伏せる</b> <span>（要る所だけ消す／伏せてから貼る）</span></li>
+</ol>
+</section>
+
+<!-- ===== チェック3つ ===== -->
+<h2 class="section-title" id="checks">貼る前に見るチェック3つ</h2>
+
+<section class="card">
+<div class="step-head">
+<span class="num">1</span>
+<h3>鍵ものが入っていないか</h3>
+<span class="tag">これは貼らない</span>
+</div>
+<p style="margin:0">パスワード、カード番号、暗証番号、APIキーなどの<span class="nb">鍵もの</span>が文章に混ざっていないか見ます。これらは伏せるのではなく、<span class="nb">貼らない</span>のが決まりです。請求書や契約書を貼るときに、うっかり混ざりやすい所です。</p>
+</section>
+
+<section class="card">
+<div class="step-head">
+<span class="num">2</span>
+<h3>他人の情報が入っていないか</h3>
+<span class="tag">消す／伏せる</span>
+</div>
+<p style="margin:0">他人の<span class="nb">名前</span>・<span class="nb">住所</span>・電話番号・<span class="nb">メールアドレス</span>が入っていないか見ます。お客さんや知り合いとのやり取りを貼るときは、特に残りやすい所です。自分の情報でも、要らないものは消してから貼ります。</p>
+</section>
+
+<section class="card">
+<div class="step-head">
+<span class="num">3</span>
+<h3>公開されても困らないか</h3>
+<span class="tag">最後のひと目</span>
+</div>
+<p style="margin:0">この文章が、そのまま外に出ても困らないかを最後に見ます。金額、社内の話、まだ内緒の予定など、「出たら困る」ものが残っていたら、伏せてから貼ります。スクリーンショットを貼るときも、同じ目で見ます。</p>
+</section>
+
+<!-- ===== 伏せ方の言い換え例 ===== -->
+<h2 class="section-title" id="replace">伏せ方の言い換え例</h2>
+<section class="card">
+<ul class="plain">
+<li><b>名前</b> → 「Aさん」「Bさん」に置き換える（誰の話かは、それで伝わります）</li>
+<li><b>住所</b> → 都道府県までに止める（市区町村より先は消す）</li>
+<li><b>金額</b> → 「◯万円くらい」か、伏せ字「●●円」にする</li>
+<li><b>電話番号・メールアドレス</b> → まるごと消す（相談の内容には要りません）</li>
+<li><b>会社名・学校名</b> → 「取引先」「学校」のような一般の言葉に置き換える</li>
+<li><b>日付</b> → 気になるときは「先月」「来週」のような幅のある言い方に変える</li>
+</ul>
+</section>
+
+<!-- ===== チェックを頼む ===== -->
+<h2 class="section-title" id="ask" style="white-space:normal"><span class="nb">貼る前に、AIにチェックして</span><span class="nb">もらう頼み方</span></h2>
+
+<!-- 1. チェックしてもらう -->
+<section class="card">
+<div class="step-head">
+<span class="num">1</span>
+<h3>チェックしてもらう</h3>
+<span class="tag">指摘だけ</span>
+</div>
+<div class="memo">自分の目で見るのが基本ですが、長い文章は見落とします。貼りたい文章を渡す前に、別の相談として<span class="nb">チェックだけ</span>を頼む頼み方です。いきなり書き換えさせず、まず<span class="nb">指摘だけ</span>をもらいます。</div>
+<div class="prompt-box">
+<pre id="prompt1">これから貼る文章を、外に出す前にチェックしてほしいです。
+
+
+
+見てほしいのは、この3つです。
+1. パスワード、カード番号、APIキーなどの<span class="nb">秘密情報</span>
+2. 名前、住所、電話番号、メールアドレスなどの<span class="nb">個人情報</span>
+3. 公開されると困る内容（金額、内緒の予定など）
+
+決まり：
+・含まれていたら、どの部分かを<span class="nb">指摘</span>して
+・書き換えはまだしないで、指摘だけで<span class="nb">止めて</span>
+・何もなければ「問題なし」と言って</pre>
+<div class="prompt-actions">
+<button class="copy-btn" type="button" data-copy="prompt1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>コピー</button>
+</div>
+</div>
+<p class="tumble"><b>コツ：</b>チェックしてもらう文章そのものに個人情報が入っているので、使うAIは、いつも使っている自分のAIにしてください。知らないサービスに貼って確かめる、は本末転倒です。</p>
+</section>
+
+<!-- 2. 伏せた版を作る -->
+<section class="card">
+<div class="step-head">
+<span class="num">2</span>
+<h3>伏せた版を作る</h3>
+<span class="tag">置き換え</span>
+</div>
+<div class="memo">指摘をもらったら、次は<span class="nb">伏せた版</span>を作ってもらいます。置き換え方は、このページの<span class="nb">言い換え例</span>と同じ決まりにしてあります。できあがったら、元の文章と見比べてから使います。</div>
+<div class="prompt-box">
+<pre id="prompt2">さっき指摘した所を、伏せた版を作って。
+
+置き換えの決まり：
+・名前は「Aさん」「Bさん」に
+・住所は都道府県までに
+・金額は伏せ字（●●円）に
+・電話番号とメールアドレスは削除して
+・会社名や学校名は、一般の言葉（取引先、学校など）に
+
+決まり：
+・文章の意味は変えないで
+・変えた所は、最後に一覧で教えて
+・パスワードやカード番号が含まれていたら、伏せずに「貼らない方がいい」と言って</pre>
+<div class="prompt-actions">
+<button class="copy-btn" type="button" data-copy="prompt2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>コピー</button>
+</div>
+</div>
+<p class="tumble"><b>コツ：</b>伏せた版は、元の文章と並べて見比べると安心です。名前の置き換えが途中でずれることもあるので、最後は自分の目で確かめてください。</p>
+</section>
+
+<!-- ===== 注意点 ===== -->
+<h2 class="section-title">使う前の注意点</h2>
+<section class="card warn-card" id="caution">
+<ul class="plain">
+<li><b>パスワードやカード番号は、伏せるのではなく<span class="nb">貼らないでください</span>。</b>チェックで見つけたら、その文章ごと貼るのをやめるのが安全です</li>
+<li><b>最後は、自分の目で確かめて<span class="nb">ください</span>。</b>AIのチェックは見落とすこともあります。大事な文章ほど、自分の目でもう一度見てください</li>
+<li><b>会社の情報は、会社の決まりを先に確かめてください。</b>このチェックは個人で使う範囲のものです。仕事の情報をAIに渡してよいかは、勤め先の決まりが優先です</li>
+<li><b>スクリーンショットも、貼る前に同じチェックを。</b>写真の中の名前・金額・通知の文面は、文字と同じに残ります</li>
+<li><b>一度貼ったものは、取り消せない前提で。</b>だからこそ「貼る前」に見る、この順番が大事です</li>
+</ul>
+</section>
+
+<footer>
+<p class="from">コウキのAIおすそ分け便り</p>
+<p>AIやサービスの画面は変わることがあります。<br />チェックは目安です。最後の判断は、ご自身でお願いします。</p>
+</footer>
+
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+var toast = document.getElementById('toast');
+var timer = null;
+function showToast(msg) {
+toast.textContent = msg;
+toast.classList.add('show');
+if (timer) clearTimeout(timer);
+timer = setTimeout(function () { toast.classList.remove('show');}, 2200);
+}
+function fallbackCopy(text) {
+var ta = document.createElement('textarea');
+ta.value = text;
+ta.setAttribute('readonly', '');
+ta.style.position = 'fixed';
+ta.style.opacity = '0';
+document.body.appendChild(ta);
+ta.select();
+ta.setSelectionRange(0, ta.value.length);
+var ok = false;
+try { ok = document.execCommand('copy');} catch (e) { ok = false;}
+document.body.removeChild(ta);
+return ok;
+}
+function markDone(btn) {
+if (btn.dataset.orig) return;
+btn.dataset.orig = btn.innerHTML;
+btn.classList.add('done');
+btn.innerHTML = 'コピーしました';
+setTimeout(function () {
+btn.classList.remove('done');
+btn.innerHTML = btn.dataset.orig;
+delete btn.dataset.orig;
+}, 2200);
+}
+document.querySelectorAll('[data-copy]').forEach(function (btn) {
+btn.addEventListener('click', function () {
+var target = document.getElementById(btn.getAttribute('data-copy'));
+if (!target) return;
+var text = target.textContent.replace(/^\n+|\n+$/g, '');
+function success() { markDone(btn); showToast('コピーしました。そのままAIに貼れます');}
+function fail() { showToast('コピーできませんでした。長押しで選んでコピーしてください');}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(success, function () {
+if (fallbackCopy(text)) success(); else fail();
+});
+} else {
+if (fallbackCopy(text)) success(); else fail();
+}
+});
+});
+})();
+</script>
+</body>
+</html>
